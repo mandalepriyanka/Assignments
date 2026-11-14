@@ -1,0 +1,64 @@
+package assignments;
+import java.util.*;
+
+class BankAccount {
+	String accountHolder;
+	double balance;
+	int withdrawAmt;
+	//constructor
+	BankAccount(String accountHolder, double balance )
+	{
+		this.accountHolder = accountHolder;
+		this.balance = balance;
+	}
+	//method
+	void withdraw(double amount)
+		{
+		try 
+		{
+			System.out.println("Account holder: "+ accountHolder);
+			System.out.println("Current balance: "+ balance);
+			System.out.println("Withdrawl amount: "+ amount);
+			
+			if(amount < 0)
+			{
+				throw new IllegalArgumentException("Invalid withdrawl amount Exception. amount canot be negative.");
+			}
+			if(amount > balance)
+			{
+				throw new Exception("Insufficient balance.");
+			}
+			
+			balance = balance - amount;
+			System.out.println("Remaining balance: "+ balance);
+		
+		}
+		catch(IllegalArgumentException ex)
+		{
+			System.out.println(ex.getMessage());
+		}
+
+		catch(Exception ex)
+		{
+			System.out.println(ex.getMessage());
+		}
+
+		finally
+		{
+			System.out.println("transaction process completed.");
+			System.out.println();
+		}
+		}
+	
+	
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		BankAccount account = new BankAccount("Rahul", 10000);
+		account.withdraw(3000);
+		BankAccount account1 = new BankAccount("Rahul", 10000);
+		account1.withdraw(15000);
+		
+	}
+
+}
