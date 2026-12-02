@@ -1,0 +1,38 @@
+package dailyassignments;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.*;
+import org.openqa.selenium.WebElement;
+import java.util.*;
+
+public class Locators {
+
+	public static void main(String[] args) throws Exception {
+		// TODO Auto-generated method stub
+		
+		ChromeDriver driver = new ChromeDriver();
+		Thread.sleep(2000);
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+		driver.get("file:///C:/Users/Admin/Downloads/Simple%20Selenium%20Locator%20Practice.html");
+		Thread.sleep(5000);
+		
+		WebElement inputUserId = driver.findElement(By.id("username"));
+		inputUserId.sendKeys("gsit");
+		
+		WebElement inputPwd = driver.findElement(By.name("pass"));
+		inputPwd.sendKeys("gsit@123");
+		
+		
+		List<WebElement>colourList = driver.findElements(By.name("color"));
+		
+		
+		for(WebElement color:colourList)
+		{
+			color.click();
+		}
+		
+
+	}
+
+}
