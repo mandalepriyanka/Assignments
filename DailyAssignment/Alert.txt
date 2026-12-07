@@ -1,0 +1,67 @@
+package dailyassignments;
+
+import java.util.List;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AlertHandling {
+
+	public static void main(String[] args) throws Exception{
+		// TODO Auto-generated method stub
+
+		ChromeDriver driver = new ChromeDriver();
+		Thread.sleep(2000);
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+		driver.get("file:///C:/Users/Admin/Desktop/Selenium%20Alert%20Practice.html");
+		Thread.sleep(5000);
+		
+		driver.findElement(By.id("simpleAlert")).click();
+		Thread.sleep(5000);
+		
+		Alert alertBox = driver.switchTo().alert();
+		System.out.println(alertBox.getText());
+		Thread.sleep(5000);
+		alertBox.accept();
+		
+		
+		
+		driver.findElement(By.name("confirmAlert")).click();
+		Thread.sleep(5000);
+		Alert alertConfirm = driver.switchTo().alert();
+		System.out.println(alertConfirm.getText());
+		Thread.sleep(2000);
+		alertConfirm.dismiss();
+		
+		
+		//driver.findElement(By.tagName("3. Prompt Alert")).click();
+		List<WebElement> buttons = driver.findElements(By.tagName("button"));
+		buttons.get(2).click();
+		Thread.sleep(5000);
+		Alert promptBox = driver.switchTo().alert();
+		System.out.println(promptBox.getText());
+		Thread.sleep(2000);
+		promptBox.sendKeys("GSIT");
+		Thread.sleep(2000);
+		promptBox.accept();
+		
+		String actualResult = driver.findElement(By.id("result")).getText();
+		String expectedResult = "Hello GSIT";
+
+		System.out.println("Result on page: " + actualResult);
+
+		if (actualResult.equals(expectedResult))
+		{
+		    System.out.println("Result verified!");
+		} 
+		else
+		{
+		    System.out.println("Verification failed! Expected: " + expectedResult + " but got: " + actualResult);
+		}
+		
+	}
+
+}
