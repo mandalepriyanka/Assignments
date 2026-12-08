@@ -1,0 +1,80 @@
+package dailyassignments;
+
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Tabs {
+
+	public static void main(String[] args) throws Exception {
+		// TODO Auto-generated method stub
+		
+		ChromeDriver driver = new ChromeDriver();
+		Thread.sleep(2000);
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+		driver.get("file:///C:/Users/Admin/Desktop/SelAssignments/Main%20Browser%20Window.html");
+		Thread.sleep(5000);
+		//verify the title
+		String mainWin = driver.getWindowHandle();
+		String title = driver.getTitle();
+		if(title.contains("Main Browser"))
+		{
+			Thread.sleep(2000);
+			System.out.println("Title verified");
+		}
+		
+		//click on open selenium assignment
+		driver.findElement(By.xpath("//*[@id=\"openWindow\"]")).click();
+		Thread.sleep(2000);
+		
+		//switch to newly opened window
+		Set <String> allWin = driver.getWindowHandles();
+		
+		for(String handle:allWin)
+		{
+			if(!handle.equals(mainWin))
+			{
+				driver.switchTo().window(handle);
+				break;
+			}
+		}
+		
+		Thread.sleep(2000);
+				
+		String Chititle = driver.getTitle();
+		if(Chititle.contains("Selenium Assignment"))
+		{
+			Thread.sleep(2000);
+			System.out.println("Child window title verified"+": "+Chititle);
+		}
+		
+		//locate username
+		driver.findElement(By.id("username")).sendKeys("GSIT");
+		Thread.sleep(2000);
+		//locate password
+		driver.findElement(By.id("password")).sendKeys("GSIT@123");
+		Thread.sleep(2000);
+		//click submit
+		driver.findElement(By.id("submitBtn")).click();
+		Thread.sleep(2000);
+		
+		String WelcomMsg = driver.findElement(By.id("result")).getText();
+		if(WelcomMsg.contains("Welcome"))
+		{
+			Thread.sleep(2000);
+			System.out.println("Welcome message verified"+": "+WelcomMsg);
+		}
+		
+		//Switch back to main window
+		driver.switchTo().window(mainWin);
+		Thread.sleep(3000);
+		System.out.println("Switched back to main window"+": "+driver.getTitle());
+		
+		
+		
+		
+	}
+
+}
