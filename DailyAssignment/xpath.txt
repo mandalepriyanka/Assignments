@@ -1,0 +1,16 @@
+1. reach rahul sharma using text
+//span[(text()='Rahul Sharma')]
+
+2. reach 79999 using class
+//div[@class='product-card'][.//h3[text()='iPhone 15']]//p[@class='price']
+
+
+3. reach laptop using text and startswith
+//div[@class='product-card'][.//h3[starts-with(text(),'Laptop')]]
+
+
+4. reach java from there go to table tag
+//table//td[text()='Java']
+
+5. go to label i agree to terms using text() and contains
+//label[contains(text(), 'terms and conditions')]
