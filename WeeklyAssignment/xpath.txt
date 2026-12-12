@@ -1,0 +1,108 @@
+package assignments;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.By.*;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+
+public class Program_xpath {
+
+	public static void main(String[] args) throws Exception {
+		// TODO Auto-generated method stub
+
+		WebDriver driver = new ChromeDriver();
+		//ChromeDriver driver = new ChromeDriver();
+		Thread.sleep(2000);
+		
+		driver.manage().window().maximize();
+		Thread.sleep(2000);
+		driver.get("https://www.engineerdiaries.com/selenium");
+		Thread.sleep(5000);
+		
+	
+		// 1. Print Employee ID, Name, Department, Report ID
+
+        System.out.println("1. TABLE HEADERS");
+
+        List<WebElement> headers = driver.findElements(
+            By.xpath("//th[normalize-space(text())!='']"));
+
+        for(WebElement h : headers)
+        {
+            System.out.println(h.getText());
+        }
+
+
+        // 2. Print Report IDs (501 to 510)
+
+        System.out.println("2. REPORT IDs");
+
+        List<WebElement> reportIds = driver.findElements(
+            By.xpath("//td[position()=4 and number(normalize-space(.))>=501 and number(normalize-space(.))<=510]"));
+
+        for(WebElement id : reportIds)
+        {
+            System.out.print(id.getText()+" ");
+        }
+
+        System.out.println();
+
+        // 3. Print details of EMP105
+
+        System.out.println("3. EMPLOYEE EMP105 DETAILS");
+
+        List<WebElement> employee = driver.findElements(
+            By.xpath("//tr[td[normalize-space(text())='EMP105']]/td[position()>=1 and position()<=4]"));
+
+        for(WebElement e : employee)
+        {
+            System.out.println(e.getText());
+        }
+
+
+        // 4. Print all Employee IDs (EMP101 to EMP110)
+
+        System.out.println("4. ALL EMPLOYEE IDs");
+
+        List<WebElement> empIds = driver.findElements(
+            By.xpath("//td[starts-with(normalize-space(text()),'EMP')]"));
+
+        for(WebElement emp : empIds)
+        {
+            System.out.println(emp.getText());
+        }
+
+        System.out.println();
+
+        // 5. Print all Departments
+
+        System.out.print("5. ALL DEPARTMENTS");
+
+        List<WebElement> departments = driver.findElements(
+            By.xpath("//td[position()=3 and normalize-space(text())!='']"));
+
+        for(WebElement dept : departments)
+        {
+            System.out.println(dept.getText()+" ");
+        }
+
+
+        // 6. Print last employee row
+
+        System.out.println("6. LAST EMPLOYEE");
+
+        List<WebElement> lastEmployee = driver.findElements(
+            By.xpath("//tbody/tr[last()]/td"));
+
+        for(WebElement e : lastEmployee)
+        {
+            System.out.println(e.getText());
+        }
+
+	
+	}
+
+}
