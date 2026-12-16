@@ -1,0 +1,37 @@
+package dailyassignments;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+
+import io.opentelemetry.exporter.logging.SystemOutLogRecordExporter;
+
+public class Program_LinkText {
+
+	public static void main(String[] args) throws Exception {
+		// TODO Auto-generated method stub
+
+		WebDriver driver = new EdgeDriver();
+		//ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+        driver.get("https://www.geeksforgeeks.org/");
+        Thread.sleep(6000);
+  
+        /*
+         * 1. go to https://www.geeksforgeeks.org/
+			2. print all the links text value at the footer
+         */
+  
+        List<WebElement> links = driver.findElements(By.xpath("//div[@class='footer-container_right']"));
+        for(WebElement link:links)
+        {
+          	System.out.println(link.getText());
+        }
+        
+	}
+
+}
